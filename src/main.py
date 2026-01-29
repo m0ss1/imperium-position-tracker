@@ -16,6 +16,7 @@ Position Tracking:
     --offsets LIST    Comma-separated offsets for X pointer chain
     --y-offsets LIST  Optional separate offsets for Y (default: Y is X+4)
     --hz RATE         Refresh rate in Hz (10-30, default 20)
+    --int             Read coordinates as integers instead of floats
 
 If no address or --track provided, just tests process attachment.
 """
@@ -104,6 +105,12 @@ def main():
         default=20,
         help="Refresh rate in Hz (10-30, default 20)"
     )
+    parser.add_argument(
+        "--int",
+        action="store_true",
+        dest="use_int",
+        help="Read coordinates as integers instead of floats"
+    )
 
     args = parser.parse_args()
 
@@ -146,14 +153,17 @@ def main():
                 print(f"Y offsets: {[hex(o) for o in y_offsets]}")
             else:
                 print("Y offsets: [adjacent mode - X+4 bytes]")
+            print(f"Value type: {'integer' if args.use_int else 'float'}")
             print()
 
             # Create coordinate reader and display
+            value_type = 'int' if args.use_int else 'float'
             coord_reader = CoordinateReader(
                 reader,
                 base_address=args.base,
                 x_offsets=x_offsets,
-                y_offsets=y_offsets
+                y_offsets=y_offsets,
+                value_type=value_type
             )
 
             display = CoordinateDisplay(coord_reader, refresh_hz=args.hz)

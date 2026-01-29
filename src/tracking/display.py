@@ -67,9 +67,11 @@ class CoordinateDisplay:
             while True:
                 x, y = self.reader.get_position()
 
-                # Format with padding to overwrite previous output
-                # Use fixed-width format to ensure consistent overwriting
-                output = f"Position: X: {x:10.2f}  Y: {y:10.2f}  [{self.hz} Hz]    "
+                # Format based on value type (integers vs floats)
+                if isinstance(x, int) and isinstance(y, int):
+                    output = f"Position: X: {x:6d}  Y: {y:6d}  [{self.hz} Hz]    "
+                else:
+                    output = f"Position: X: {x:10.2f}  Y: {y:10.2f}  [{self.hz} Hz]    "
 
                 # Print with carriage return (no newline) for in-place update
                 print(output, end='\r')
