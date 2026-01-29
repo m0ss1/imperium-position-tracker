@@ -9,10 +9,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Memory Reading
 
-- [ ] **MEM-01**: Attach to running Imperium AO/Classic process
-- [ ] **MEM-02**: Read integer values from memory addresses
-- [ ] **MEM-03**: Handle process permissions (OpenProcess with proper flags)
-- [ ] **MEM-04**: Graceful error handling when game closes or isn't running
+- [x] **MEM-01**: Attach to running Imperium AO/Classic process
+- [x] **MEM-02**: Read integer values from memory addresses
+- [x] **MEM-03**: Handle process permissions (OpenProcess with proper flags)
+- [x] **MEM-04**: Graceful error handling when game closes or isn't running
 
 ### Entity Tracking
 
@@ -77,10 +77,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| MEM-01 | Phase 1 | Pending |
-| MEM-02 | Phase 1 | Pending |
-| MEM-03 | Phase 1 | Pending |
-| MEM-04 | Phase 1 | Pending |
+| MEM-01 | Phase 1 | Complete |
+| MEM-02 | Phase 1 | Complete |
+| MEM-03 | Phase 1 | Complete |
+| MEM-04 | Phase 1 | Complete |
 | ENT-01 | Phase 2 | Pending |
 | ENT-02 | Phase 2 | Pending |
 | ENT-03 | Phase 3 | Pending |

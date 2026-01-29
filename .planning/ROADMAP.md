@@ -12,7 +12,7 @@ This roadmap delivers a Python memory reading tool that extracts real-time X/Y p
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Core Memory Reading** - Establish process attachment and basic memory operations
+- [x] **Phase 1: Core Memory Reading** - Establish process attachment and basic memory operations
 - [ ] **Phase 2: Player Position Tracking** - Extract and update player X/Y coordinates in real-time
 - [ ] **Phase 3: Multi-Entity Tracking** - Extend tracking to other visible players
 - [ ] **Phase 4: Data Export** - Log position data to CSV files with timestamps
@@ -29,10 +29,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Tool reads integer values from specified memory addresses without crashing
   3. Tool handles proper process permissions (OpenProcess with PROCESS_VM_READ)
   4. Tool displays clear error message when game is not running or closes during operation
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] TBD during plan-phase
+- [x] 01-01-PLAN.md - Project setup and ProcessManager implementation
+- [x] 01-02-PLAN.md - MemoryReader and CLI entry point
+- [x] 01-03-PLAN.md - Human verification with actual game
 
 ### Phase 2: Player Position Tracking
 **Goal**: Tool continuously reads and displays player character's X/Y coordinates in real-time
@@ -97,7 +99,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Core Memory Reading | 0/TBD | Not started | - |
+| 1. Core Memory Reading | 3/3 | Complete | 2026-01-29 |
 | 2. Player Position Tracking | 0/TBD | Not started | - |
 | 3. Multi-Entity Tracking | 0/TBD | Not started | - |
 | 4. Data Export | 0/TBD | Not started | - |
