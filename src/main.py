@@ -3,13 +3,21 @@ Imperium Position Tracker - Core Memory Reader
 
 Usage:
     python -m src.main [--process NAME] [--address ADDR]
+    python -m src.main --track --base 0xADDRESS --offsets 0x10,0x20,0x30
 
 Options:
-    --process NAME    Process name to attach to (default: ImperiumAO.exe)
+    --process NAME    Process name to attach to (default: ImperiumClassic.exe)
     --address ADDR    Memory address to read (hex, e.g., 0x12345678)
     --continuous      Continuously read address (Ctrl+C to stop)
 
-If no address provided, just tests process attachment.
+Position Tracking:
+    --track           Enable position tracking mode
+    --base ADDR       Base address for pointer chain (hex)
+    --offsets LIST    Comma-separated offsets for X pointer chain
+    --y-offsets LIST  Optional separate offsets for Y (default: Y is X+4)
+    --hz RATE         Refresh rate in Hz (10-30, default 20)
+
+If no address or --track provided, just tests process attachment.
 """
 
 import argparse
@@ -24,6 +32,26 @@ from src.core import (
     ProcessClosedError,
     MemoryReadError,
 )
+from src.tracking import CoordinateReader, CoordinateDisplay
+
+
+def parse_offsets(offset_str: str) -> list[int]:
+    """Parse comma-separated hex offsets into list of integers.
+
+    Args:
+        offset_str: Comma-separated hex values (e.g., "0x10,0x20,0x30")
+
+    Returns:
+        List of integer offsets
+
+    Example:
+        >>> parse_offsets("0x10,0x20,0x30")
+        [16, 32, 48]
+    """
+    if not offset_str:
+        return []
+    parts = [p.strip() for p in offset_str.split(',')]
+    return [int(p, 0) for p in parts if p]
 
 
 def main():
@@ -34,8 +62,8 @@ def main():
     )
     parser.add_argument(
         "--process",
-        default="ImperiumAO.exe",
-        help="Process name to attach to (default: ImperiumAO.exe)"
+        default="ImperiumClassic.exe",
+        help="Process name to attach to (default: ImperiumClassic.exe)"
     )
     parser.add_argument(
         "--address",
@@ -47,9 +75,50 @@ def main():
         action="store_true",
         help="Continuously read address (Ctrl+C to stop)"
     )
+
+    # Position tracking arguments
+    parser.add_argument(
+        "--track",
+        action="store_true",
+        help="Enable position tracking mode (requires --base and --offsets)"
+    )
+    parser.add_argument(
+        "--base",
+        type=lambda x: int(x, 0),
+        help="Base address for pointer chain (hex, e.g., 0x12345678)"
+    )
+    parser.add_argument(
+        "--offsets",
+        type=str,
+        help="Comma-separated offsets for X pointer chain (e.g., 0x10,0x20,0x30)"
+    )
+    parser.add_argument(
+        "--y-offsets",
+        type=str,
+        dest="y_offsets",
+        help="Optional separate offsets for Y (default: Y is X+4 bytes)"
+    )
+    parser.add_argument(
+        "--hz",
+        type=int,
+        default=20,
+        help="Refresh rate in Hz (10-30, default 20)"
+    )
+
     args = parser.parse_args()
 
-    print("Imperium Position Tracker v0.1.0")
+    # Validate tracking mode arguments
+    if args.track:
+        if args.base is None:
+            print("ERROR: --track requires --base argument")
+            print("Example: --track --base 0x12345678 --offsets 0x10,0x20")
+            sys.exit(1)
+        if args.offsets is None:
+            print("ERROR: --track requires --offsets argument")
+            print("Example: --track --base 0x12345678 --offsets 0x10,0x20")
+            sys.exit(1)
+
+    print("Imperium Position Tracker v0.2.0")
     print(f"Attempting to attach to: {args.process}")
     print()
 
@@ -62,8 +131,36 @@ def main():
         print(f"SUCCESS: Attached to {args.process} (PID: {pm.process_id})")
         print()
 
-        # Step 2: If address provided, read it
-        if args.address is not None:
+        # Step 2: Handle tracking mode or address reading
+        if args.track:
+            # Position tracking mode
+            reader = MemoryReader(pm)
+
+            # Parse offsets
+            x_offsets = parse_offsets(args.offsets)
+            y_offsets = parse_offsets(args.y_offsets) if args.y_offsets else None
+
+            print(f"Base address: {hex(args.base)}")
+            print(f"X offsets: {[hex(o) for o in x_offsets]}")
+            if y_offsets:
+                print(f"Y offsets: {[hex(o) for o in y_offsets]}")
+            else:
+                print("Y offsets: [adjacent mode - X+4 bytes]")
+            print()
+
+            # Create coordinate reader and display
+            coord_reader = CoordinateReader(
+                reader,
+                base_address=args.base,
+                x_offsets=x_offsets,
+                y_offsets=y_offsets
+            )
+
+            display = CoordinateDisplay(coord_reader, refresh_hz=args.hz)
+            display.run()
+
+        elif args.address is not None:
+            # Direct address reading mode
             reader = MemoryReader(pm)
 
             if args.continuous:
@@ -81,8 +178,11 @@ def main():
                 value = reader.read_int(args.address)
                 print(f"Value at {hex(args.address)}: {value}")
         else:
-            print("No address specified. Process attachment successful.")
-            print("Use --address 0xADDRESS to read a value.")
+            print("No address or --track specified. Process attachment successful.")
+            print()
+            print("Usage examples:")
+            print("  Read address:      python -m src.main --address 0x12345678")
+            print("  Track position:    python -m src.main --track --base 0x12345678 --offsets 0x10,0x20")
 
     except ProcessNotFoundError as e:
         print(f"ERROR: {e}")
