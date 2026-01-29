@@ -77,25 +77,25 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| MEM-01 | TBD | Pending |
-| MEM-02 | TBD | Pending |
-| MEM-03 | TBD | Pending |
-| MEM-04 | TBD | Pending |
-| ENT-01 | TBD | Pending |
-| ENT-02 | TBD | Pending |
-| ENT-03 | TBD | Pending |
-| ENT-04 | TBD | Pending |
-| ENT-05 | TBD | Pending |
-| DSP-01 | TBD | Pending |
-| DSP-02 | TBD | Pending |
-| EXP-01 | TBD | Pending |
-| EXP-02 | TBD | Pending |
+| MEM-01 | Phase 1 | Pending |
+| MEM-02 | Phase 1 | Pending |
+| MEM-03 | Phase 1 | Pending |
+| MEM-04 | Phase 1 | Pending |
+| ENT-01 | Phase 2 | Pending |
+| ENT-02 | Phase 2 | Pending |
+| ENT-03 | Phase 3 | Pending |
+| ENT-04 | Phase 3 | Pending |
+| ENT-05 | Phase 2 | Pending |
+| DSP-01 | Phase 5 | Pending |
+| DSP-02 | Phase 5 | Pending |
+| EXP-01 | Phase 4 | Pending |
+| EXP-02 | Phase 4 | Pending |
 
 **Coverage:**
 - v1 requirements: 13 total
-- Mapped to phases: 0
-- Unmapped: 13 (pending roadmap)
+- Mapped to phases: 13
+- Unmapped: 0
 
 ---
 *Requirements defined: 2025-01-29*
-*Last updated: 2025-01-29 after initial definition*
+*Last updated: 2026-01-29 after roadmap creation*
