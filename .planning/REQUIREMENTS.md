@@ -1,0 +1,101 @@
+# Requirements: Imperium Position Tracker
+
+**Defined:** 2025-01-29
+**Core Value:** Accurate, real-time X/Y position tracking for all visible entities in the game
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Memory Reading
+
+- [ ] **MEM-01**: Attach to running Imperium AO/Classic process
+- [ ] **MEM-02**: Read integer values from memory addresses
+- [ ] **MEM-03**: Handle process permissions (OpenProcess with proper flags)
+- [ ] **MEM-04**: Graceful error handling when game closes or isn't running
+
+### Entity Tracking
+
+- [ ] **ENT-01**: Read player character's X coordinate in real-time
+- [ ] **ENT-02**: Read player character's Y coordinate in real-time
+- [ ] **ENT-03**: Read other visible players' X coordinates
+- [ ] **ENT-04**: Read other visible players' Y coordinates
+- [ ] **ENT-05**: Update positions continuously (10-30 Hz refresh)
+
+### Display
+
+- [ ] **DSP-01**: Window showing player's live X/Y coordinates
+- [ ] **DSP-02**: Window showing other players' positions
+
+### Data Export
+
+- [ ] **EXP-01**: Export position data to CSV file
+- [ ] **EXP-02**: Include timestamps with each position record
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Advanced Memory
+
+- **MEM-05**: Pattern/signature scanning (auto-find addresses)
+- **MEM-06**: Pointer chain resolution
+- **MEM-07**: Auto-reconnect when game restarts
+
+### Extended Tracking
+
+- **ENT-06**: Track NPC positions (monsters, vendors)
+- **ENT-07**: Calculate distances between entities
+- **ENT-08**: Movement history/coordinate trails
+
+### Advanced Display
+
+- **DSP-03**: Entity list with all tracked positions
+- **DSP-04**: Visual minimap/radar overlay
+- **DSP-05**: Color-coded entity types
+
+### Advanced Export
+
+- **EXP-03**: JSON structured logging
+- **EXP-04**: Session replay from logs
+
+## Out of Scope
+
+Explicitly excluded. Documented to prevent scope creep.
+
+| Feature | Reason |
+|---------|--------|
+| Memory writing | Read-only tool, no game modification |
+| Automation/botting | Observation only, no automated gameplay |
+| Network packet capture | Memory reading is more precise for real-time |
+| Anti-cheat bypass development | Not building cheat tools, just observation |
+| Kernel-level operations | User-mode only, safer and simpler |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| MEM-01 | TBD | Pending |
+| MEM-02 | TBD | Pending |
+| MEM-03 | TBD | Pending |
+| MEM-04 | TBD | Pending |
+| ENT-01 | TBD | Pending |
+| ENT-02 | TBD | Pending |
+| ENT-03 | TBD | Pending |
+| ENT-04 | TBD | Pending |
+| ENT-05 | TBD | Pending |
+| DSP-01 | TBD | Pending |
+| DSP-02 | TBD | Pending |
+| EXP-01 | TBD | Pending |
+| EXP-02 | TBD | Pending |
+
+**Coverage:**
+- v1 requirements: 13 total
+- Mapped to phases: 0
+- Unmapped: 13 (pending roadmap)
+
+---
+*Requirements defined: 2025-01-29*
+*Last updated: 2025-01-29 after initial definition*

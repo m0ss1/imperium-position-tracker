@@ -64,6 +64,7 @@ Accurate, real-time X/Y position tracking for all visible entities in the game.
 | Memory reading over packet capture | More precise, real-time, no latency issues | — Pending |
 | Python as implementation language | User familiarity, good libraries (pymem) | — Pending |
 | Cheat Engine for address discovery | Standard tool, well-documented, free | — Pending |
+| CE Nameless plugin for anti-detection | User found: github.com/dovezp/ce.plugin.nameless | — Pending |
 
 ---
-*Last updated: 2025-01-29 after initialization*
+*Last updated: 2025-01-29 after requirements definition*
