@@ -5,6 +5,7 @@ and reading memory with proper error handling.
 """
 
 from .process_manager import ProcessManager
+from .memory_reader import MemoryReader
 from .exceptions import (
     TrackerError,
     ProcessNotFoundError,
@@ -15,6 +16,7 @@ from .exceptions import (
 
 __all__ = [
     "ProcessManager",
+    "MemoryReader",
     "TrackerError",
     "ProcessNotFoundError",
     "AccessDeniedError",
