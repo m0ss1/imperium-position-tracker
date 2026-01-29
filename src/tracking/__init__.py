@@ -5,7 +5,9 @@ via memory reading and pointer chain resolution.
 """
 
 from .coordinate_reader import CoordinateReader
+from .display import CoordinateDisplay
 
 __all__ = [
     "CoordinateReader",
+    "CoordinateDisplay",
 ]
