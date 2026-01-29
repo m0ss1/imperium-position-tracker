@@ -1,0 +1,13 @@
+[project]
+name = "imperium-tracker"
+version = "0.1.0"
+description = "Memory reader for Imperium AO/Classic position tracking"
+requires-python = ">=3.10"
+dependencies = [
+    "pymem>=1.14",
+    "psutil>=5.9",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
