@@ -49,13 +49,25 @@ TDD (RED → GREEN), 18 total passing:
 - `log_tracking_frame` writes player plus entity rows and skips frames
   without a local position.
 
-## Not Verified Live
+## Live Verification (2026-06-10)
 
-The game/CE bridge was not running this session. Pending live check:
-run a tracking session with `--csv` and open the result in a spreadsheet.
+Verified end-to-end against a running CoverAO (PID 18284) through the CE
+MCP bridge:
+
+- Player-only mode (`--csv player_only.csv`, 10 Hz, 5 s): 48 data rows,
+  all `source=player`, player position `(58, 67)`, millisecond timestamps,
+  entity columns empty as designed.
+- Entity mode (`--track-entities --radius 20 --csv ...`, 10 Hz, 25 s):
+  1172 data rows — 123 player + 1049 entity. 136 rows resolved to `Lobo`
+  via `detail=14`. Entity rows carry slot index, position, tile distance,
+  kind, and detail.
+- Both files imported cleanly with `Import-Csv` (spreadsheet-readable).
+
+Note: `--track-entities` spends the first several seconds on the one-shot
+memory-region discovery scan before the logging loop starts, so short
+sessions (<~10 s) may only contain the header.
 
 ## Next Step
 
-Live-validate CSV output during a real CoverAO session, then plan 04-02
-(if needed) or return to 03-03 visible-player validation when another
-player is available.
+Plan 04-02 (if needed) or return to 03-03 visible-player validation when
+another player is on screen.

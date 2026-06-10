@@ -12,11 +12,11 @@ See: .planning/PROJECT.md
 Phase: 4 of 5 (Data Export), started while 03-03 awaits live validation
 Plan: 1 of TBD in current phase
 Status: In progress
-Last activity: 2026-06-10 - Added CSV position logging via --csv flag (TDD, 18 tests green)
+Last activity: 2026-06-10 - Added CSV position logging via --csv flag (TDD, 18 tests green) and live-validated it against running CoverAO
 
 Progress: Phases 1-2 complete; Phase 3 has discovery plus continuous tracking
 (03-03 visible-player validation blocked until another player is on screen);
-Phase 4 CSV logging implemented, pending live validation.
+Phase 4 CSV logging implemented and live-validated (player + entity rows).
 
 ## Performance Metrics
 
@@ -111,6 +111,9 @@ Recent decisions affecting current work:
 - Header written only when the file is empty (checked via `tell()` after append-mode open); every row flushed immediately (04-01).
 - Failed bridge reads (`???`) are never written to the CSV (04-01).
 - Entity frames without a local player position are skipped, since the distance column cannot be computed (04-01).
+- CSV output live-validated against CoverAO PID 18284: player-only mode logged 48 rows in 5s; entity mode logged 1172 rows (123 player + 1049 entity, 136 Lobo) in 25s (04-01).
+- `--track-entities` spends the first several seconds on discovery before logging starts; short sessions may only contain the header (04-01).
+- Runtime `.csv` session logs are gitignored (04-01).
 
 ### Pending Todos
 
@@ -118,7 +121,6 @@ Recent decisions affecting current work:
 - Determine how to represent multiple entities in memory and output.
 - Add more `detail -> name` mappings as they are visually confirmed.
 - Validate whether player entities share the same slot layout when other users are online.
-- Live-validate `--csv` output during a real CoverAO session and open it in a spreadsheet.
 
 ### Blockers/Concerns
 
@@ -130,6 +132,8 @@ Recent decisions affecting current work:
 ## Session Continuity
 
 Last session: 2026-06-10
-Stopped at: Implemented CSV position logging (`--csv`) with TDD; committed pending Phase 3 work from the previous session.
+Stopped at: Implemented and live-validated CSV position logging (`--csv`) against running CoverAO; committed pending Phase 3 work.
 Resume file: `.planning/phases/04-data-export/04-01-SUMMARY.md`
-Next: Live-validate `--csv` during a CoverAO session; resume 03-03 (visible players / entity kind classification) when another player is on screen.
+Next: Resume 03-03 (visible players / entity kind classification) when another player is on screen; or plan Phase 5 (visual display).
+
+Live environment note: CE 7.5 launcher fails because antivirus removed `cheatengine-x86_64-SSE4-AVX2.exe`. Workaround: launch `cheatengine-x86_64.exe` directly (elevated) — the `autorun/mcp_bridge_autoload.lua` then starts the bridge on `\\.\pipe\CE_MCP_Bridge_v99`. The tracker uses the bridge repo venv at `cheatengine-mcp-bridge\.venv` for pywin32.

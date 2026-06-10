@@ -3,3 +3,6 @@ __pycache__/
 Imperium Classic/
 Imperium Classic.zip
 nul
+
+# Runtime session logs from --csv
+*.csv
