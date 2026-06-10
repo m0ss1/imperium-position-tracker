@@ -1,2 +1,3 @@
 pymem>=1.14
 psutil>=5.9
+pywin32>=306
