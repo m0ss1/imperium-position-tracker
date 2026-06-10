@@ -13,7 +13,7 @@ This roadmap delivers a Python memory reading tool that extracts real-time X/Y p
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Core Memory Reading** - Establish process attachment and basic memory operations
-- [ ] **Phase 2: Player Position Tracking** - Extract and update player X/Y coordinates in real-time
+- [x] **Phase 2: Player Position Tracking** - Extract and update player X/Y coordinates in real-time
 - [ ] **Phase 3: Multi-Entity Tracking** - Extend tracking to other visible players
 - [ ] **Phase 4: Data Export** - Log position data to CSV files with timestamps
 - [ ] **Phase 5: Visual Display** - Create windows showing live position data
@@ -45,10 +45,12 @@ Plans:
   2. Console displays player's current Y coordinate updating in real-time
   3. Position updates occur continuously at 10-30 Hz refresh rate
   4. Tool shows accurate coordinates matching game client's displayed values
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] TBD during plan-phase
+- [x] 02-01-SUMMARY.md - Memory reader extensions and CoordinateReader
+- [x] 02-02-SUMMARY.md - Real-time position display and CLI tracking mode
+- [x] 02-03-SUMMARY.md - CoverAO integration verification and CE bridge preset
 
 ### Phase 3: Multi-Entity Tracking
 **Goal**: Tool tracks positions for both player and other visible players simultaneously
@@ -59,10 +61,12 @@ Plans:
   2. Console displays Y coordinates for other visible players in real-time
   3. Tool distinguishes between player's own position and other players' positions
   4. Multi-entity tracking maintains same 10-30 Hz refresh rate as single player
-**Plans**: TBD
+**Plans**: 2+ plans
 
 Plans:
-- [ ] TBD during plan-phase
+- [x] 03-01-SUMMARY.md - CoverAO entity/NPC slot discovery scan
+- [x] 03-02-SUMMARY.md - Continuous nearby entity tracker
+- [ ] 03-03-PLAN.md - Validate visible players and classify entity kinds
 
 ### Phase 4: Data Export
 **Goal**: Position data is saved to CSV file with timestamps for later analysis
@@ -100,7 +104,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Core Memory Reading | 3/3 | Complete | 2026-01-29 |
-| 2. Player Position Tracking | 0/TBD | Not started | - |
-| 3. Multi-Entity Tracking | 0/TBD | Not started | - |
+| 2. Player Position Tracking | 3/3 | Complete | 2026-05-23 |
+| 3. Multi-Entity Tracking | 2/TBD | In progress | - |
 | 4. Data Export | 0/TBD | Not started | - |
 | 5. Visual Display | 0/TBD | Not started | - |

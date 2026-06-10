@@ -16,11 +16,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Entity Tracking
 
-- [ ] **ENT-01**: Read player character's X coordinate in real-time
-- [ ] **ENT-02**: Read player character's Y coordinate in real-time
+- [x] **ENT-01**: Read player character's X coordinate in real-time
+- [x] **ENT-02**: Read player character's Y coordinate in real-time
 - [ ] **ENT-03**: Read other visible players' X coordinates
 - [ ] **ENT-04**: Read other visible players' Y coordinates
-- [ ] **ENT-05**: Update positions continuously (10-30 Hz refresh)
+- [x] **ENT-05**: Update positions continuously (10-30 Hz refresh)
 
 ### Display
 
@@ -44,7 +44,7 @@ Deferred to future release. Tracked but not in current roadmap.
 
 ### Extended Tracking
 
-- **ENT-06**: Track NPC positions (monsters, vendors)
+- **ENT-06**: Track NPC positions (monsters, vendors) - initial continuous nearby tracking implemented
 - **ENT-07**: Calculate distances between entities
 - **ENT-08**: Movement history/coordinate trails
 
@@ -81,11 +81,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | MEM-02 | Phase 1 | Complete |
 | MEM-03 | Phase 1 | Complete |
 | MEM-04 | Phase 1 | Complete |
-| ENT-01 | Phase 2 | Pending |
-| ENT-02 | Phase 2 | Pending |
+| ENT-01 | Phase 2 | Complete |
+| ENT-02 | Phase 2 | Complete |
 | ENT-03 | Phase 3 | Pending |
 | ENT-04 | Phase 3 | Pending |
-| ENT-05 | Phase 2 | Pending |
+| ENT-05 | Phase 2 | Complete |
 | DSP-01 | Phase 5 | Pending |
 | DSP-02 | Phase 5 | Pending |
 | EXP-01 | Phase 4 | Pending |
@@ -98,4 +98,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2025-01-29*
-*Last updated: 2026-01-29 after roadmap creation*
+*Last updated: 2026-05-23 after CoverAO entity tracking*
