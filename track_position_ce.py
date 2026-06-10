@@ -11,6 +11,8 @@ import struct
 import time
 import sys
 
+from csv_logger import PositionCsvLogger
+
 PIPE_NAME = r"\\.\pipe\CE_MCP_Bridge_v99"
 
 
@@ -142,6 +144,11 @@ def parse_args(argv=None):
         type=int,
         default=32,
         help="Entity slots to read before/after the discovered anchor (default: 32)",
+    )
+    parser.add_argument(
+        "--csv",
+        metavar="PATH",
+        help="Append timestamped position records to this CSV file",
     )
     return parser.parse_args(argv)
 
@@ -653,6 +660,37 @@ def read_entity_tracking_frame(
     return parse_entity_scan_output(result.get("result", ""))
 
 
+def log_player_sample(logger: PositionCsvLogger, x, y) -> bool:
+    """Log a player position row, skipping failed ('???') bridge reads."""
+    if not isinstance(x, int) or not isinstance(y, int):
+        return False
+    logger.log_player(x, y)
+    return True
+
+
+def log_tracking_frame(logger: PositionCsvLogger, frame: EntityScanResult) -> None:
+    """Log one entity tracking frame: player row plus one row per slot."""
+    # Without a local position the distance column cannot be computed, so
+    # the whole frame is skipped intentionally.
+    if frame.local_x is None or frame.local_y is None:
+        return
+
+    logger.log_player(frame.local_x, frame.local_y)
+    for slot in frame.slots:
+        distance = slot.distance
+        if distance is None:
+            distance = tile_distance(frame.local_x, frame.local_y, slot)
+        logger.log_entity(
+            slot=slot.index,
+            name=resolve_entity_name(slot) or "",
+            x=slot.x,
+            y=slot.y,
+            distance=distance,
+            kind=slot.kind,
+            detail=slot.detail,
+        )
+
+
 def main(argv=None):
     args = parse_args(argv)
     try:
@@ -703,6 +741,17 @@ def main(argv=None):
         win32file.CloseHandle(handle)
         return
 
+    position_log = None
+    if args.csv:
+        try:
+            position_log = PositionCsvLogger(args.csv)
+        except OSError as e:
+            print(f"ERROR: Cannot open CSV file {args.csv}: {e}", file=sys.stderr)
+            win32file.CloseHandle(handle)
+            sys.exit(2)
+        print(f"Logging positions to {args.csv}")
+        print()
+
     if args.track_entities:
         print("Running initial entity table discovery...")
         discovery = discover_entities(
@@ -741,6 +790,9 @@ def main(argv=None):
                 print("\033[2J\033[H" + format_entity_tracking_frame(frame, args.entity_radius), end="")
                 sys.stdout.flush()
 
+                if position_log:
+                    log_tracking_frame(position_log, frame)
+
                 if frame.slots:
                     empty_frames = 0
                 else:
@@ -764,6 +816,8 @@ def main(argv=None):
             print()
             print("Stopped by user.")
         finally:
+            if position_log:
+                position_log.close()
             win32file.CloseHandle(handle)
         return
 
@@ -773,6 +827,9 @@ def main(argv=None):
             print(f"Position: X: {x:6}  Y: {y:6}    ", end='\r')
             sys.stdout.flush()
 
+            if position_log:
+                log_player_sample(position_log, x, y)
+
             time.sleep(config.interval_seconds)
 
     except KeyboardInterrupt:
@@ -780,6 +837,8 @@ def main(argv=None):
         print()
         print("Stopped by user.")
     finally:
+        if position_log:
+            position_log.close()
         win32file.CloseHandle(handle)
 
 if __name__ == "__main__":

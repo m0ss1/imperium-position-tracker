@@ -41,6 +41,19 @@ class TrackPositionCePresetTests(unittest.TestCase):
         self.assertEqual(args.entity_radius, 18)
         self.assertEqual(args.hz, 10)
 
+    def test_parse_args_accepts_csv_path(self):
+        args = track_position_ce.parse_args([
+            "--preset", "coverao",
+            "--csv", "session.csv",
+        ])
+
+        self.assertEqual(args.csv, "session.csv")
+
+    def test_parse_args_csv_defaults_to_none(self):
+        args = track_position_ce.parse_args(["--preset", "coverao"])
+
+        self.assertIsNone(args.csv)
+
 
 class TrackPositionCeEntityDiscoveryTests(unittest.TestCase):
     def test_parse_entity_scan_output_reads_local_and_slots(self):
@@ -160,6 +173,92 @@ class TrackPositionCeEntityTrackingTests(unittest.TestCase):
         self.assertIn("local radius = 18", lua)
         self.assertIn("local slotWindow = 32", lua)
         self.assertIn("'slot'", lua)
+
+
+class _RecordingLogger:
+    def __init__(self):
+        self.player_rows = []
+        self.entity_rows = []
+
+    def log_player(self, x, y):
+        self.player_rows.append((x, y))
+
+    def log_entity(self, slot, name, x, y, distance, kind, detail):
+        self.entity_rows.append((slot, name, x, y, distance, kind, detail))
+
+
+class TrackPositionCeCsvLoggingTests(unittest.TestCase):
+    def test_log_player_sample_skips_failed_reads(self):
+        logger = _RecordingLogger()
+
+        self.assertTrue(track_position_ce.log_player_sample(logger, 59, 65))
+        self.assertFalse(track_position_ce.log_player_sample(logger, "???", 65))
+        self.assertFalse(track_position_ce.log_player_sample(logger, 59, "???"))
+
+        self.assertEqual(logger.player_rows, [(59, 65)])
+
+    def test_log_tracking_frame_writes_player_and_entities(self):
+        logger = _RecordingLogger()
+        frame = track_position_ce.EntityScanResult(
+            local_x=59,
+            local_y=65,
+            local_x_address="0x0094FC68",
+            local_y_address="0x0094FC6C",
+            table_anchor="0x03645AD8",
+            stride="0x5B0",
+            neighbor_count=0,
+            slots=[
+                track_position_ce.EntitySlot(
+                    index=7,
+                    address="0x03647CF8",
+                    x=60,
+                    y=65,
+                    kind=3,
+                    detail=14,
+                    confidence=0,
+                    distance=1,
+                ),
+                track_position_ce.EntitySlot(
+                    index=9,
+                    address="0x036482A8",
+                    x=62,
+                    y=66,
+                    kind=4,
+                    detail=30,
+                    confidence=0,
+                    distance=None,
+                ),
+            ],
+        )
+
+        track_position_ce.log_tracking_frame(logger, frame)
+
+        self.assertEqual(logger.player_rows, [(59, 65)])
+        self.assertEqual(
+            logger.entity_rows,
+            [
+                (7, "Lobo", 60, 65, 1, 3, 14),
+                (9, "", 62, 66, 3, 4, 30),
+            ],
+        )
+
+    def test_log_tracking_frame_skips_player_row_without_local_position(self):
+        logger = _RecordingLogger()
+        frame = track_position_ce.EntityScanResult(
+            local_x=None,
+            local_y=None,
+            local_x_address="?",
+            local_y_address="?",
+            table_anchor=None,
+            stride=None,
+            neighbor_count=0,
+            slots=[],
+        )
+
+        track_position_ce.log_tracking_frame(logger, frame)
+
+        self.assertEqual(logger.player_rows, [])
+        self.assertEqual(logger.entity_rows, [])
 
 
 if __name__ == "__main__":
