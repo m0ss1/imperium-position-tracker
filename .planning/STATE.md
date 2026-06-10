@@ -5,24 +5,27 @@
 See: .planning/PROJECT.md
 
 **Core value:** Accurate, real-time X/Y position tracking for all visible entities in the game.
-**Current focus:** Phase 3: Multi-Entity Tracking.
+**Current focus:** Phase 4: Data Export (Phase 3 plan 03-03 pending live conditions).
 
 ## Current Position
 
-Phase: 3 of 5 (Multi-Entity Tracking)
-Plan: 2 of TBD in current phase
+Phase: 4 of 5 (Data Export), started while 03-03 awaits live validation
+Plan: 1 of TBD in current phase
 Status: In progress
-Last activity: 2026-05-23 - Implemented continuous nearby CoverAO entity/NPC tracking
+Last activity: 2026-06-10 - Added CSV position logging via --csv flag (TDD, 18 tests green)
 
-Progress: Phase 2 complete; Phase 3 now has discovery plus continuous nearby entity slot tracking.
+Progress: Phases 1-2 complete; Phase 3 has discovery plus continuous tracking
+(03-03 visible-player validation blocked until another player is on screen);
+Phase 4 CSV logging implemented, pending live validation.
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 6
+- Total plans completed: 7
 - Phase 1: 3/3 complete
 - Phase 2: 3/3 complete
 - Phase 3: 2/TBD complete
+- Phase 4: 1/TBD complete
 
 **By Phase:**
 
@@ -30,7 +33,8 @@ Progress: Phase 2 complete; Phase 3 now has discovery plus continuous nearby ent
 |-------|-------|--------|
 | 01-core-memory-reading | 3/3 | Complete |
 | 02-player-position-tracking | 3/3 | Complete |
-| 03-multi-entity-tracking | 2/TBD | In progress |
+| 03-multi-entity-tracking | 2/TBD | In progress (03-03 blocked on live conditions) |
+| 04-data-export | 1/TBD | In progress |
 
 ## Accumulated Context
 
@@ -99,12 +103,22 @@ Recent decisions affecting current work:
 - `track_position_ce.py --preset coverao` reads live CoverAO coordinates through CE MCP bridge (02-03).
 - `--preset imperiumclassic` preserves the prior ImperiumClassic.exe address discovery (02-03).
 
+**Phase 4 Execution Decisions:**
+
+- CSV logging lives in a separate root module `csv_logger.py` to keep `track_position_ce.py` under the 800-line limit (04-01).
+- Unified CSV schema `timestamp,source,slot,name,x,y,distance,kind,detail` covers both player-only and entity tracking modes (04-01).
+- Timestamps use `YYYY-MM-DD HH:MM:SS.mmm` with an injected clock for tests (04-01).
+- Header written only when the file is empty (checked via `tell()` after append-mode open); every row flushed immediately (04-01).
+- Failed bridge reads (`???`) are never written to the CSV (04-01).
+- Entity frames without a local player position are skipped, since the distance column cannot be computed (04-01).
+
 ### Pending Todos
 
 - Re-verify the entity table discovery after restarting CoverAO.
 - Determine how to represent multiple entities in memory and output.
 - Add more `detail -> name` mappings as they are visually confirmed.
 - Validate whether player entities share the same slot layout when other users are online.
+- Live-validate `--csv` output during a real CoverAO session and open it in a spreadsheet.
 
 ### Blockers/Concerns
 
@@ -115,7 +129,7 @@ Recent decisions affecting current work:
 
 ## Session Continuity
 
-Last session: 2026-05-23
-Stopped at: Implemented and live-verified continuous nearby CoverAO entity/NPC tracking.
-Resume file: `.planning/phases/03-multi-entity-tracking/03-02-SUMMARY.md`
-Next: Walk between areas to validate slot refresh, then test with another visible player when available.
+Last session: 2026-06-10
+Stopped at: Implemented CSV position logging (`--csv`) with TDD; committed pending Phase 3 work from the previous session.
+Resume file: `.planning/phases/04-data-export/04-01-SUMMARY.md`
+Next: Live-validate `--csv` during a CoverAO session; resume 03-03 (visible players / entity kind classification) when another player is on screen.

@@ -77,10 +77,10 @@ Plans:
   2. Each position record includes timestamp showing when it was captured
   3. CSV file is readable in spreadsheet software (Excel, Google Sheets)
   4. Position data continues logging throughout entire game session without file corruption
-**Plans**: TBD
+**Plans**: 1+ plans
 
 Plans:
-- [ ] TBD during plan-phase
+- [x] 04-01-SUMMARY.md - CSV position logging via --csv flag (pending live validation)
 
 ### Phase 5: Visual Display
 **Goal**: User has dedicated windows showing live position data in organized format
@@ -105,6 +105,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 |-------|----------------|--------|-----------|
 | 1. Core Memory Reading | 3/3 | Complete | 2026-01-29 |
 | 2. Player Position Tracking | 3/3 | Complete | 2026-05-23 |
-| 3. Multi-Entity Tracking | 2/TBD | In progress | - |
-| 4. Data Export | 0/TBD | Not started | - |
+| 3. Multi-Entity Tracking | 2/TBD | In progress (03-03 blocked on live conditions) | - |
+| 4. Data Export | 1/TBD | In progress | - |
 | 5. Visual Display | 0/TBD | Not started | - |
